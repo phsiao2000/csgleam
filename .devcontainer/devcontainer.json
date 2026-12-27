@@ -1,7 +1,7 @@
 {
   "name": "Gleam",
-  "image": "https://microsoft.com",
-  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y erlang-nox && gh release download v1.19.2 -R gleam-lang/gleam -p '*x86_64-unknown-linux-musl.tar.gz' -O - | sudo tar -xz -C /usr/local/bin",
+  "image": "ubuntu:24.04",
+  "postCreateCommand": "apt-get update && apt-get install -y sudo curl gh erlang-nox && gh release download v1.19.2 -R gleam-lang/gleam -p '*x86_64-unknown-linux-musl.tar.gz' -O - | tar -xz -C /usr/local/bin",
   "customizations": {
     "vscode": {
       "extensions": [
