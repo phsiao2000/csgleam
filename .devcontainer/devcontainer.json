@@ -1,7 +1,6 @@
 {
   "name": "Gleam",
-  "image": "ubuntu:24.04",
-  "postCreateCommand": "apt-get update && apt-get install -y sudo curl gh erlang-nox && gh release download v1.19.2 -R gleam-lang/gleam -p '*x86_64-unknown-linux-musl.tar.gz' -O - | tar -xz -C /usr/local/bin",
+  "image": "ghcr.io/gleam-lang/gleam:v1.19.0-erlang",
   "customizations": {
     "vscode": {
       "extensions": [
