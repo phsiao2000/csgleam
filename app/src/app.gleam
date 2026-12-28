@@ -1,5 +1,3 @@
-//find src -name '*.gleam' | entr -r gleam run
-
 import gleam/erlang/process
 import lustre/element
 import lustre/element/html
@@ -28,14 +26,16 @@ pub fn main() {
 
 fn handle_request(req: Request) -> Response {
   use <- wisp.log_request(req)
+  let assert Ok(priv_dir) = wisp.priv_directory("app")
+  use <- wisp.serve_static(req, under: "/static", from: priv_dir <> "/static")
 
   case wisp.path_segments(req) {
     [] -> home.page()
     ["about"] -> about.page()
-    ["items"] -> items.page()
+    ["items"] -> items.page(req)
     _ ->
       layout.layout("Not Found", [
-        html.h1([], [html.text("404 — Page does not exist")]),
+        html.h1([], [html.text("404 — Page Not Found")]),
       ])
       |> element.to_document_string
       |> wisp.html_response(404)

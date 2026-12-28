@@ -12,18 +12,35 @@ pub fn render_page(title: String, content: List(Element(Nil))) -> Response {
 pub fn layout(title: String, content: List(Element(Nil))) -> Element(Nil) {
   html.html([attribute.lang("en")], [
     html.head([], [
+      html.meta([attribute.charset("utf-8")]),
+      html.meta([
+        attribute.name("viewport"),
+        attribute.content("width=device-width, initial-scale=1"),
+      ]),
       html.title([], title),
+      html.link([
+        attribute.rel("stylesheet"),
+        attribute.href("/static/pico.min.css"),
+      ]),
     ]),
     html.body([], [
-      html.nav([], [
-        html.a([attribute.href("/")], [html.text("Home")]),
-        html.text(" | "),
-        html.a([attribute.href("/about")], [html.text("About")]),
-        html.text(" | "),
-        html.a([attribute.href("/items")], [html.text("Items")]),
+      html.header([attribute.class("container")], [
+        html.nav([], [
+          html.ul([], [
+            html.li([], [html.strong([], [html.text("Gleam App")])]),
+          ]),
+          html.ul([], [
+            html.li([], [html.a([attribute.href("/")], [html.text("Home")])]),
+            html.li([], [
+              html.a([attribute.href("/about")], [html.text("About")]),
+            ]),
+            html.li([], [
+              html.a([attribute.href("/items")], [html.text("Items")]),
+            ]),
+          ]),
+        ]),
       ]),
-      html.hr([]),
-      ..content
+      html.main([attribute.class("container")], content),
     ]),
   ])
 }
