@@ -1,3 +1,5 @@
+//find src -name '*.gleam' | entr -r gleam run
+
 import gleam/erlang/process
 import lustre/element
 import lustre/element/html
@@ -33,7 +35,7 @@ fn handle_request(req: Request) -> Response {
     ["items"] -> items.page()
     _ ->
       layout.layout("Not Found", [
-        html.h1([], [html.text("404 — Page Not Found")]),
+        html.h1([], [html.text("404 — Page does not exist")]),
       ])
       |> element.to_document_string
       |> wisp.html_response(404)

@@ -1,6 +1,15 @@
 {
   "name": "Gleam",
   "image": "ghcr.io/gleam-lang/gleam:v1.19.0-erlang",
+  "postCreateCommand": "apt-get update && apt-get install -y entr",
+  "postAttachCommand": "cd app && find src -name '*.gleam' | entr -r gleam run",
+  "forwardPorts":,
+  "portsAttributes": {
+    "8000": {
+      "label": "Gleam Web Server",
+      "onAutoForward": "notify"
+    }
+  },
   "customizations": {
     "vscode": {
       "extensions": [
