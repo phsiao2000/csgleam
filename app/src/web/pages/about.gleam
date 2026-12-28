@@ -1,0 +1,10 @@
+import lustre/element/html
+import web/layout
+import wisp.{type Response}
+
+pub fn page() -> Response {
+  layout.render_page("About", [
+    html.h1([], [html.text("About")]),
+    html.p([], [html.text("Built on an iPad using GitHub Codespaces.")]),
+  ])
+}
