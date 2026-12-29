@@ -48,7 +48,10 @@ fn create_tasks_table(
   {
     Ok(_) -> Ok(Nil)
     Error(pog.ConnectionUnavailable) if attempts_left > 0 -> {
-      io.println("Retrying tasks table creation; attempts left: " <> int.to_string(attempts_left))
+      io.println(
+        "Retrying tasks table creation; attempts left: "
+        <> int.to_string(attempts_left),
+      )
       process.sleep(delay_ms)
       create_tasks_table(db, attempts_left - 1, delay_ms * 2)
     }

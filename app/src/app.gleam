@@ -20,7 +20,8 @@ pub fn main() {
   wisp.configure_logger()
   let secret_key_base = wisp.random_string(64)
   beam_stats.start_tracer()
-  let store = task_store.start()
+  let assert Ok(store) = task_store.start()
+    as "Could not initialize the task store"
   let wisp_handler =
     handle_request(_, store)
     |> wisp_mist.handler(secret_key_base)
