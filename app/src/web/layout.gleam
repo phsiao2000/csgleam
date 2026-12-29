@@ -37,6 +37,9 @@ pub fn layout(title: String, content: List(Element(Nil))) -> Element(Nil) {
             html.li([], [
               html.a([attribute.href("/items")], [html.text("Items")]),
             ]),
+            html.li([], [
+              html.a([attribute.href("/debug/otp")], [html.text("OTP Debug")]),
+            ]),
           ]),
         ]),
       ]),

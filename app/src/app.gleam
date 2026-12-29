@@ -1,10 +1,15 @@
 import gleam/erlang/process
+import gleam/http.{Get}
+import gleam/http/request.{type Request as HttpRequest}
+import gleam/http/response
 import gleam/int
 import lustre/element
 import lustre/element/html
 import mist
+import web/beam_stats
 import web/layout
 import web/pages/about
+import web/pages/debug
 import web/pages/home
 import web/pages/items
 import web/task_store.{type Store}
@@ -14,11 +19,27 @@ import wisp/wisp_mist
 pub fn main() {
   wisp.configure_logger()
   let secret_key_base = wisp.random_string(64)
+  beam_stats.start_tracer()
   let store = task_store.start()
-
-  let assert Ok(_) =
+  let wisp_handler =
     handle_request(_, store)
     |> wisp_mist.handler(secret_key_base)
+
+  let assert Ok(_) =
+    fn(request: HttpRequest(mist.Connection)) -> response.Response(
+      mist.ResponseData,
+    ) {
+      case request.method, request.path {
+        Get, "/debug/otp/stream" ->
+          mist.server_sent_events(
+            request,
+            response.new(200),
+            debug.start_stream,
+            debug.stream_loop,
+          )
+        _, _ -> wisp_handler(request)
+      }
+    }
     |> mist.new
     |> mist.bind("0.0.0.0")
     |> mist.port(8000)
@@ -35,6 +56,7 @@ fn handle_request(req: Request, store: Store) -> Response {
   case wisp.path_segments(req) {
     [] -> home.page()
     ["about"] -> about.page()
+    ["debug", "otp"] -> debug.page()
     ["items"] -> items.page(req, store)
     ["items", id_str, "toggle"] -> {
       case int.parse(id_str) {
