@@ -14,7 +14,7 @@ import wisp/wisp_mist
 pub fn main() {
   wisp.configure_logger()
   let secret_key_base = wisp.random_string(64)
-  let assert Ok(store) = task_store.start()
+  let store = task_store.start()
 
   let assert Ok(_) =
     handle_request(_, store)

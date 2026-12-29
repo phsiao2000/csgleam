@@ -140,7 +140,7 @@ fn render_items(tasks: List(Task), error_message: String) -> Response {
   layout.render_page("Items", [
     html.hgroup([], [
       html.h1([], [html.text("Task List")]),
-      html.p([], [html.text("Backed by a live Gleam OTP Actor in memory.")]),
+      html.p([], [html.text("Tasks are stored in PostgreSQL.")]),
     ]),
     error_banner,
     html.form([attribute.method("post"), attribute.action("/items")], [

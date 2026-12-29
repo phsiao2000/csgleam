@@ -1,8 +1,12 @@
 {
   "name": "Gleam",
-  "image": "ghcr.io/gleam-lang/gleam:v1.19.0-erlang",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/csgleam",
+  "shutdownAction": "stopCompose",
   "postCreateCommand": "apt-get update && apt-get install -y entr && mkdir -p app/priv/static && HOST='github.com' && REPO='picocss/pico' && git clone --depth 1 \"https://${HOST}/${REPO}.git\" /tmp/pico && cp /tmp/pico/css/pico.min.css app/priv/static/pico.min.css && rm -rf /tmp/pico",
   "postAttachCommand": "cd app && find src -name '*.gleam' | entr -r gleam run",
+  "forwardPorts": [8000],
   "portsAttributes": {
     "8000": {
       "label": "Gleam Web Server",
