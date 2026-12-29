@@ -56,7 +56,7 @@ pub fn all(store: Store) -> List(Task) {
   }
 
   let assert Ok(tasks) =
-    pog.query("SELECT id, title, done FROM tasks ORDER BY id")
+    pog.query("SELECT id, title, done FROM tasks ORDER BY id ASC")
     |> pog.returning(row_decoder)
     |> pog.execute(store)
     as "Could not load tasks from PostgreSQL"
